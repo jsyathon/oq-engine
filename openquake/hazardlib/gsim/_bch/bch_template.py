@@ -23,7 +23,7 @@ import os
 import copy
 import numpy as np
 from openquake.hazardlib.gsim.base import CoeffsTable, add_alias
-from openquake.hazardlib.gsim.gmpe_table import GMPETable, _get_mean
+from openquake.hazardlib.gsim.gmpe_table import GMPETable, interp_table, _get_mean
 from openquake.hazardlib import const
 from openquake.hazardlib.imt import PGA, PGV, SA
 from openquake.hazardlib.gsim.nga_east import get_mean_amp
@@ -1004,7 +1004,7 @@ def get_mean(self, mag, ctx, imt):
     """
     """
     # import pdb; pdb.set_trace()
-    imls = self.mean_table['%.2f' % mag, imt.string]
+    imls = interp_table(self, mag, imt, 'IMLs')
     # Get distance vector for the given magnitude
     idx = np.searchsorted(self.m_w, mag)
     dists = self.distances[:, 0, idx - 1]
