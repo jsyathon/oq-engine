@@ -511,8 +511,6 @@ class CampbellBozorgnia2014_BCHydroSL1(GMPE):
                                       self.usgs_basin_scaling,
                                       self.cybershake_basin_adj,
                                       pga1100)
-            mean[m] += (self.sigma_mu_epsilon*get_epistemic_sigma(ctx))
-            mean[m] += (self.aa15_sigma_mu_epsilon*get_aa15_epistemic_sigma(ctx,imt)) # added Al Atik and Youngs (2015) model, Mike F, 23 Nov 2026
 
             if imt.string[:2] == "SA" and imt.period < 0.25:
                 # According to Campbell & Bozorgnia (2013) [NGA West 2 Report]
@@ -524,9 +522,10 @@ class CampbellBozorgnia2014_BCHydroSL1(GMPE):
                                       pga1100)
                 idx = mean[m] <= pga
                 mean[m, idx] = pga[idx]
-                mean[m] += self.sigma_mu_epsilon * get_epistemic_sigma(ctx)
-                mean[m] += self.aa15_sigma_mu_epsilon*get_aa15_epistemic_sigma(ctx,imt) # added Al Atik and Youngs (2015) model, Mike F, 23 Nov 2026
 
+            mean[m] += (self.sigma_mu_epsilon*get_epistemic_sigma(ctx))
+            mean[m] += (self.aa15_sigma_mu_epsilon*get_aa15_epistemic_sigma(ctx,imt)) # added Al Atik and Youngs (2015) model, Mike F, 23 Nov 2026
+            
             # Get stddevs for PGA on basement rock
             tau_lnpga_b = _get_taulny(C_PGA, ctx.mag)
             phi_lnpga_b = np.sqrt(_get_philny(C_PGA, ctx.mag) ** 2. -
